@@ -1,0 +1,8 @@
+{
+  "name": "المصحف الذكي - Smart Quran",
+  "description": "تطبيق متكامل لقراءة وحفظ القرآن الكريم والأذكار والتحديات اليومية مع المزامنة السحابية",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

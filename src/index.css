@@ -1,0 +1,426 @@
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&family=Scheherazade+New:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+    --primary: 168 76% 29%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 168 50% 95%;
+    --secondary-foreground: 168 76% 29%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+    --accent: 168 50% 95%;
+    --accent-foreground: 168 76% 29%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 168 30% 90%;
+    --input: 168 30% 90%;
+    --ring: 168 76% 29%;
+    --radius: 0.625rem;
+  }
+
+  .dark {
+    --background: 222 47% 6%;
+    --foreground: 0 0% 98%;
+    --card: 222 47% 8%;
+    --card-foreground: 0 0% 98%;
+    --popover: 222 47% 8%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 168 60% 45%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 222 30% 15%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 222 30% 15%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 222 30% 15%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 222 30% 15%;
+    --input: 222 30% 15%;
+    --ring: 168 60% 45%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Cairo', 'Amiri', system-ui, sans-serif;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  #root {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  .spiritual-page-bg {
+    background-color: #f8f4e8;
+    background-image:
+      radial-gradient(circle at 18% 12%, rgba(16, 116, 89, 0.12), transparent 40%),
+      radial-gradient(circle at 82% 8%, rgba(168, 121, 23, 0.12), transparent 36%),
+      linear-gradient(180deg, #fbf7ed 0%, #f2ead8 100%);
+  }
+
+  .dark .spiritual-page-bg {
+    background-color: #0e1f1a;
+    background-image:
+      radial-gradient(circle at 14% 10%, rgba(25, 147, 107, 0.22), transparent 42%),
+      radial-gradient(circle at 90% 4%, rgba(176, 131, 35, 0.16), transparent 32%),
+      linear-gradient(180deg, #0f1f1a 0%, #0b1713 100%);
+  }
+
+  .spiritual-surface {
+    border: 1px solid #e5d2a6;
+    background: linear-gradient(145deg, #fffaf0 0%, #f7efdd 100%);
+    box-shadow: 0 10px 24px rgba(118, 92, 42, 0.08);
+  }
+
+  .dark .spiritual-surface {
+    border-color: #315043;
+    background: linear-gradient(145deg, #122720 0%, #102019 100%);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  }
+
+  .islamic-ornament {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .islamic-ornament::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.4;
+    background-image:
+      radial-gradient(circle at 16px 16px, rgba(255, 255, 255, 0.22) 1.6px, transparent 1.6px),
+      radial-gradient(circle at 48px 48px, rgba(255, 255, 255, 0.14) 1.2px, transparent 1.2px);
+    background-size: 64px 64px;
+  }
+
+  .islamic-ornament > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .auth-noor-grid {
+    background-image:
+      linear-gradient(to right, rgba(16, 129, 98, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(16, 129, 98, 0.06) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+
+  .dhikr-strip {
+    border: 1px solid rgba(183, 148, 69, 0.35);
+    background: linear-gradient(90deg, rgba(253, 246, 228, 0.92) 0%, rgba(244, 232, 198, 0.92) 100%);
+    color: #5f4514;
+    font-family: 'Amiri', 'Cairo', serif;
+  }
+
+  .dark .dhikr-strip {
+    border-color: rgba(172, 144, 70, 0.4);
+    background: linear-gradient(90deg, rgba(38, 56, 45, 0.85) 0%, rgba(34, 49, 41, 0.85) 100%);
+    color: #ebd8a2;
+  }
+
+  .app-page-shell {
+    min-height: 100dvh;
+  }
+
+  .app-page-main {
+    padding-bottom: calc(6rem + env(safe-area-inset-bottom));
+  }
+
+  @media (min-width: 640px) {
+    .app-page-main {
+      padding-bottom: 2.75rem;
+    }
+  }
+
+  .font-arabic {
+    font-family: 'Amiri', 'Scheherazade New', serif;
+    line-height: 2;
+  }
+
+  .font-quran {
+    font-family: 'Scheherazade New', 'Amiri', serif;
+    font-size: 1.5em;
+    line-height: 2.5;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    @apply bg-slate-100 dark:bg-slate-800 rounded-full;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-emerald-300 dark:bg-emerald-700 rounded-full;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    @apply bg-emerald-400 dark:bg-emerald-600;
+  }
+
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-emerald-600 to-teal-600;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-lg hover:-translate-y-1;
+  }
+
+  .btn-shine {
+    @apply relative overflow-hidden;
+  }
+
+  .btn-shine::after {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full;
+    animation: shine 2s infinite;
+  }
+
+  @keyframes shine {
+    100% {
+      transform: translateX(100%);
+    }
+  }
+
+  .verse-number {
+    @apply inline-flex items-center justify-center w-8 h-8 mx-1 rounded-full bg-emerald-100 text-emerald-600 text-sm font-bold;
+  }
+
+  .dark .verse-number {
+    @apply bg-emerald-900 text-emerald-300;
+  }
+
+  .surah-header {
+    @apply text-center py-8 mb-8 border-b-2 border-emerald-200 dark:border-emerald-800;
+  }
+
+  .bismillah {
+    @apply text-3xl text-emerald-600 dark:text-emerald-400 text-center my-8;
+    font-family: 'Amiri', 'Scheherazade New', serif;
+    line-height: 2;
+  }
+
+  .page-transition {
+    animation: fadeIn 0.3s ease-in-out;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .quran-text {
+    font-family: 'Scheherazade New', 'Amiri', serif;
+    font-size: 1.75rem;
+    line-height: 2.5;
+    text-align: right;
+    word-spacing: 0.15em;
+  }
+
+  .dark .quran-text {
+    @apply text-emerald-100;
+  }
+
+  @media (max-width: 640px) {
+    .quran-text {
+      font-size: 1.25rem;
+      line-height: 2;
+    }
+
+    .bismillah {
+      font-size: 1.5rem;
+    }
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% {
+      box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+    }
+    50% {
+      box-shadow: 0 0 40px rgba(16, 185, 129, 0.6);
+    }
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  @keyframes fire {
+    0%, 100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.1);
+    }
+  }
+
+  .animate-fire {
+    animation: fire 0.5s ease-in-out infinite;
+  }
+
+  .logo-shell {
+    isolation: isolate;
+  }
+
+  .logo-frame-pulse {
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: inherit;
+    box-shadow:
+      inset 0 0 0 1px rgba(16, 129, 98, 0.14),
+      0 0 0 0 rgba(16, 129, 98, 0.2);
+    animation: logo-frame-pulse 3.4s ease-in-out infinite;
+  }
+
+  .logo-sheen {
+    border-radius: 55%;
+    background: linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.65) 44%, transparent 82%);
+    mix-blend-mode: screen;
+    transform: translateX(-120%) rotate(18deg);
+    animation: logo-sheen-sweep 3.8s ease-in-out infinite;
+  }
+
+  @keyframes logo-frame-pulse {
+    0%, 100% {
+      box-shadow:
+        inset 0 0 0 1px rgba(16, 129, 98, 0.14),
+        0 0 0 0 rgba(16, 129, 98, 0.18);
+    }
+    50% {
+      box-shadow:
+        inset 0 0 0 1px rgba(16, 129, 98, 0.2),
+        0 0 0 5px rgba(16, 129, 98, 0.06);
+    }
+  }
+
+  @keyframes logo-sheen-sweep {
+    0%, 18% {
+      transform: translateX(-120%) rotate(18deg);
+      opacity: 0;
+    }
+    32% {
+      opacity: 0.95;
+    }
+    56%, 100% {
+      transform: translateX(120%) rotate(18deg);
+      opacity: 0;
+    }
+  }
+}
+
+@layer utilities {
+  .rtl {
+    direction: rtl;
+  }
+
+  .text-shadow {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  .glass {
+    @apply bg-white/80 dark:bg-slate-900/80 backdrop-blur-md;
+  }
+
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    @apply bg-white text-black;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
