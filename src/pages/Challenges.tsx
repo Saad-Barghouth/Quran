@@ -30,6 +30,7 @@ import { Input } from '@/components/ui/input';
 import AppLogo from '@/components/app-logo';
 import PageInfoPanel from '@/components/page-info-panel';
 import MonthlyProgressCharts from '@/components/MonthlyProgressCharts';
+import LeaderboardCard from '@/components/LeaderboardCard';
 
 type ChallengesTab = 'challenges' | 'achievements';
 type ChallengeDifficultyFilter = 'all' | 'easy' | 'medium' | 'hard';
@@ -477,6 +478,8 @@ export default function Challenges() {
         </Card>
 
         <MonthlyProgressCharts darkMode={darkMode} />
+
+        <LeaderboardCard darkMode={darkMode} />
 
         <Tabs value={activeTab} onValueChange={(value) => setActiveTab(value as ChallengesTab)}>
           <TabsList className={`grid grid-cols-2 mb-5 h-auto p-1.5 gap-1 ${darkMode ? 'bg-slate-900/70 border border-slate-700' : 'bg-white/80 border border-emerald-100'}`}>

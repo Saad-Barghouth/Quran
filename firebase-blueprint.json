@@ -34,6 +34,68 @@
         }
       },
       "required": ["userId", "displayName", "appState", "createdAt", "updatedAt"]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public, non-PII competitive leaderboard record showing displayName, memorized verses count, azkar repetitions count, points, level, streak, and title.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the leaderboard participant.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Public display name shown on the leaderboard.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "memorizedVerses": {
+          "type": "integer",
+          "description": "Total Quran verses memorized by the user (0-6236)."
+        },
+        "azkarRepetitions": {
+          "type": "integer",
+          "description": "Total adhkar repetitions completed by the user."
+        },
+        "points": {
+          "type": "integer",
+          "description": "Total challenge and activity points."
+        },
+        "level": {
+          "type": "integer",
+          "description": "Current user level (>= 1)."
+        },
+        "streak": {
+          "type": "integer",
+          "description": "Consecutive active days."
+        },
+        "title": {
+          "type": "string",
+          "description": "Earned spiritual rank title.",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the leaderboard stats were updated."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "memorizedVerses",
+        "azkarRepetitions",
+        "points",
+        "level",
+        "streak",
+        "title",
+        "updatedAt"
+      ]
     }
   },
   "firestore": {
@@ -42,6 +104,12 @@
         "$ref": "#/entities/UserProfile"
       },
       "description": "Owner-only user profile document storing displayName and synchronized appState."
+    },
+    "/leaderboard/{userId}": {
+      "schema": {
+        "$ref": "#/entities/LeaderboardEntry"
+      },
+      "description": "Public-read, verified-owner-write non-PII leaderboard collection tracking memorized verses and azkar repetitions."
     }
   }
 }

@@ -46,5 +46,6 @@ test('shouldUseLocalSnapshot prefers newer or higher-progress local snapshot', (
 test('mapFirebaseAuthError returns clear Arabic messages', () => {
   assert.ok(mapFirebaseAuthError({ code: 'auth/email-already-in-use' }).includes('مسجل بالفعل'));
   assert.ok(mapFirebaseAuthError({ code: 'auth/invalid-credential' }).includes('غير صحيحة'));
+  assert.ok(mapFirebaseAuthError({ code: 'auth/unauthorized-domain' }).includes('Authorized domains'));
   assert.ok(mapFirebaseAuthError({ code: 'auth/operation-not-allowed' }).includes('Google'));
 });

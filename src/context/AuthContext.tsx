@@ -46,6 +46,7 @@ import {
   setStorageScope,
   type UserStorageSnapshot
 } from '@/lib/user-storage';
+import { publishUserLeaderboardEntry } from '@/lib/leaderboard-service';
 
 export type OAuthProvider = 'google';
 
@@ -171,6 +172,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           hasRemoteDocRef.current = true;
         }
         setCloudSyncIssue(null);
+        try {
+          await publishUserLeaderboardEntry(targetUser, cleanName);
+        } catch {
+          // Structured error logged via handleFirestoreError in publishUserLeaderboardEntry.
+        }
       } catch (error) {
         setCloudSyncIssue('تعذر مزامنة التقدم مع السحابة حاليًا، وسيتم حفظه محليًا مؤقتًا.');
         handleFirestoreError(error, hasRemoteDocRef.current ? OperationType.UPDATE : OperationType.CREATE, path);
@@ -254,8 +260,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           await upsertProfile(currentUser, remoteName, localSnapshot);
         } else if (!isSnapshotEmpty(remoteState)) {
           applyUserStorageSnapshot(remoteState, { emitChange: false });
+          try {
+            await publishUserLeaderboardEntry(currentUser, remoteName);
+          } catch {
+            // Structured error logged via handleFirestoreError.
+          }
         } else if (!snap.exists()) {
           await upsertProfile(currentUser, remoteName, localSnapshot);
+        } else {
+          try {
+            await publishUserLeaderboardEntry(currentUser, remoteName);
+          } catch {
+            // Structured error logged via handleFirestoreError.
+          }
         }
 
         setDisplayName(remoteName);

@@ -147,6 +147,9 @@ export function mapFirebaseAuthError(error: unknown): string {
   if (normalized.includes('auth/popup-blocked')) {
     return 'المتصفح منع نافذة تسجيل الدخول المنبثقة. اسمح بالنوافذ المنبثقة وحاول مرة أخرى.';
   }
+  if (normalized.includes('auth/unauthorized-domain')) {
+    return 'هذا النطاق غير مضاف في النطاقات المصرح بها (Authorized domains) داخل إعدادات Firebase Authentication.';
+  }
   if (normalized.includes('auth/operation-not-allowed')) {
     return 'تسجيل البريد وكلمة المرور غير مفعّل حاليًا في وحدة تحكم Firebase. يمكنك الدخول فورًا بحساب Google أو كضيف، أو تفعيل موفر Email/Password من Firebase Console.';
   }
